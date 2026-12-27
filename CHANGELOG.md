@@ -36,9 +36,10 @@ Initial public release.
   comparison/classification, adapters with fake binaries, minimizer with fake adapters,
   reports/CLI) and 6 live tests (full 80×4 matrix invariants, tool-specific findings,
   live minimizer).
-- **CI** (`.github/workflows/ci.yml`): offline job (ruff, pytest, uv build, CLI smoke) and
-  live job on `ubuntu-latest` with pinned tools, Docker Engine, live pytest, and full-corpus
-  report artifact.
+- **CI** (`.github/workflows/ci.yml`): offline job (ruff, 59 unit tests, uv build, CLI
+  smoke) and live job on `ubuntu-latest` (Ubuntu 26.04, Docker Engine 29.4.2) with pinned
+  tools, live pytest (full 80×4 matrix + minimizer), and full-corpus report artifact; the
+  live job reproduced the identical matrix counts as the authoring host.
 - **Docs**: README, AGENTS.md, `docs/methodology.md`, findings with honest prior-art and
   limitation notes.
 

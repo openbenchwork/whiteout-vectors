@@ -277,9 +277,13 @@ Run (authoring host, 2026-12-27, Linux x86_64, Python 3.12 via uv, no GPU, proce
 - Minimization of all 37 divergent pairs (22 MUST + 15 SHOULD), 80-run budget each.
 - crane 0.20.6, 0.21.9, 0.22.0, 0.22.1 on an 8-case subset.
 - Offline unit tests (`uv run pytest`) and live tests (`uv run pytest -m live`) locally.
-- CI (GitHub Actions `ubuntu-latest`): offline job (lint, unit tests, build, CLI smoke) and
-  live job (pinned tools fetched, Docker Engine from runner, live tests, full-corpus report
-  artifact).
+- CI (GitHub Actions `ubuntu-latest`, runner image Ubuntu 26.04): offline job (lint, 59 unit
+  tests, build, CLI smoke) and live job (pinned tools fetched, Docker Engine 29.4.2 with
+  `overlayfs` / `io.containerd.snapshotter.v1`, 6 live tests including the full 80×4 matrix
+  and live minimizer, full-corpus report artifact). The CI matrix reproduced the identical
+  status counts and per-case results as the authoring host (2026-12-27, run
+  <https://github.com/openbenchwork/whiteout-vectors/actions/runs/52149934739>). The CI
+  artifact is not committed; checked-in reports are from the authoring host.
 
 Not run:
 

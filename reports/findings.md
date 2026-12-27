@@ -22,6 +22,14 @@ Method and label rubric are in [`../docs/methodology.md`](../docs/methodology.md
   cases fail both Docker and crane for different reasons).
 - Minimized fixtures: **37** (22 MUST + 15 SHOULD), 246 extra adapter runs, max 17 runs per
   fixture, 0 truncated at the 80-run budget.
+- **CI reproduction:** the GitHub Actions `live` job (`ubuntu-latest` → Ubuntu 26.04,
+  Docker Engine 29.4.2 with `overlayfs` / `io.containerd.snapshotter.v1`, same pinned
+  umoci 0.6.0 / crane 0.22.1 / Syft 1.58.0) reproduced the **identical matrix counts**
+  (272 pass, 22 MUST divergences, 15 SHOULD divergences, 11 observations) and the same
+  per-case failures on 2026-12-27 (run
+  <https://github.com/openbenchwork/whiteout-vectors/actions/runs/52149934739>; CI report
+  is an artifact, not committed). The Docker findings therefore reproduce across Docker
+  29.1.3 (authoring host) and 29.4.2 (CI) with the containerd snapshotter.
 
 | Adapter | Version | pass | MUST div. | SHOULD div. | observations |
 |---|---|---:|---:|---:|---:|
@@ -90,11 +98,11 @@ passed all 65 MUST cases on path + kind + symlink comparison.
   (L251–L252), and the canonical order (whiteout before re-add) passes Docker on the
   explicit-whiteout cases. This is labelled MUST with the ordering note recorded in each
   case rationale.
-- **Status:** candidate; **not maintainer-confirmed**; specific to Docker Engine 29.1.3 with
-  the containerd image store (`io.containerd.snapshotter.v1`, `overlayfs`) on the authoring
-  host. Other Docker versions/storage drivers were not tested locally; the CI live job
-  records its own Docker version/driver in its artifact. GitHub issue search for the error
-  text found unrelated "operation not permitted" reports, not this failure.
+- **Status:** candidate; **not maintainer-confirmed**; observed on Docker Engine 29.1.3
+  (authoring host) and reproduced identically in CI on Docker Engine 29.4.2, both with the
+  containerd image store (`io.containerd.snapshotter.v1`, `overlayfs`). Other Docker
+  versions/storage drivers were not tested. GitHub issue search for the error text found
+  unrelated "operation not permitted" reports, not this failure.
 
 ### F3. Docker ignores root-level opaque whiteouts
 
@@ -103,8 +111,9 @@ passed all 65 MUST cases on path + kind + symlink comparison.
   `[.wh..wh..opq]`; expected empty tree, Docker export still contains `b/`. Subdirectory
   opaque whiteouts (`opq-basic`, `opq-lower-subdir-recreated`,
   `same-opq-spec-example-after`) pass.
-- **Status:** candidate; not maintainer-confirmed; scoped to the Docker environment above.
-  umoci, crane 0.22.1 and Syft pass all three cases.
+- **Status:** candidate; not maintainer-confirmed; scoped to the Docker environments above
+  (29.1.3 local, 29.4.2 CI, containerd snapshotter/overlayfs). umoci, crane 0.22.1 and Syft
+  pass all three cases.
 
 ### F4. Docker keeps stale lower children when a directory is whited out and recreated in one layer
 
@@ -184,8 +193,10 @@ Run locally on 2026-12-27 (see methodology §9):
   classified tool divergences.
 - 37 minimizations (22 MUST + 15 SHOULD), 80-run budget; 246 runs, 0 truncated.
 - crane 0.20.6 / 0.21.9 / 0.22.0 / 0.22.1 on 8 cases (`crane-version-matrix.json`).
-- Offline unit tests and live tests locally; CI live job runs the same pinned tools plus
-  the runner's Docker Engine and writes `reports-ci/` as an artifact.
+- Offline unit tests (59) and live tests (6) locally; CI live job on Ubuntu 26.04 with
+  Docker Engine 29.4.2 ran the same pinned tools plus the runner's Docker Engine, reproduced
+  the identical matrix counts/per-case results, and wrote `reports-ci/` as an artifact
+  (run 52149934739, success, 2026-12-27).
 
 Not run: Podman, Buildah, BuildKit, `ctr` directly, Trivy, OSV-Scanner, OSV-Scalibr,
 skopeo; Docker with other versions/storage drivers; rootful umoci locally; hardlink/device/

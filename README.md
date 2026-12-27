@@ -19,7 +19,9 @@ and [`reports/findings.md`](reports/findings.md).
 - **80 cases**: 65 `MUST`, 5 `SHOULD`, 10 `unspecified`, 1–5 layers each.
 - **4 real tools**, pinned: umoci 0.6.0, Docker Engine 29.1.3 (storage driver `overlayfs`
   via `io.containerd.snapshotter.v1`, i.e. containerd snapshotter), crane 0.22.1
-  (go-containerregistry), Syft 1.58.0.
+  (go-containerregistry), Syft 1.58.0. The CI live job on `ubuntu-latest` (Ubuntu 26.04,
+  Docker Engine 29.4.2, same containerd/overlayfs storage driver) reproduced the identical
+  matrix counts and per-case results.
 - **320 adapter runs**: 272 pass, **22 `divergence_must`**, **15 `divergence_should`**,
   11 `observation`, 0 unavailable/timeouts.
 - **37 minimized divergent fixtures** (22 MUST + 15 SHOULD), 246 extra adapter runs, none

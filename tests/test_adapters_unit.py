@@ -155,6 +155,18 @@ def test_syft_adapter_parses_json_kinds_and_symlinks_from_fake_binary(tmp_path: 
     assert adapter.capabilities.kinds is True
 
 
+def test_docker_transient_snapshot_error_classification() -> None:
+    from whiteout_vectors.adapters.docker import is_transient_create_error
+
+    assert is_transient_create_error(
+        'failed to prepare extraction snapshot "extract-157467016-VOGk sha256:x": '
+        "NotFound: parent snapshot sha256:y does not exist: not found"
+    )
+    assert is_transient_create_error("parent snapshot sha256:y does not exist")
+    assert not is_transient_create_error('failed to convert whiteout file ".wh.f": file exists')
+    assert not is_transient_create_error("failed to extract layer sha256:x: mkparent /d: not a directory")
+
+
 def test_fake_binary_missing_output_file_is_reported_as_error(tmp_path: Path) -> None:
     from whiteout_vectors.adapters.crane import CraneAdapter
 

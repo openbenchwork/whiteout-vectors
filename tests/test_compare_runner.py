@@ -151,11 +151,16 @@ def test_docker_temp_paths_are_sanitized_from_details() -> None:
     raw = (
         "mount callback failed on /var/lib/containerd/tmpmounts/containerd-mount2880337150: "
         "failed call to UtimesNanoAt for /var/lib/containerd/tmpmounts/containerd-mount2880337150/d: "
-        "no such file or directory (also /tmp/xyz123/file)"
+        "no such file or directory (also /tmp/xyz123/file; snapshot "
+        "/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d; "
+        "extract-157467016-VOGk)"
     )
     cleaned = sanitize_detail(raw)
     assert "2880337150" not in cleaned and "xyz123" not in cleaned
-    assert "<tmp-path>" in cleaned
+    assert "7527" not in cleaned and "VOGk" not in cleaned
+    assert "<tmp-path>" in cleaned and "/snapshots/<id>/" in cleaned and "extract-<id>" in cleaned
+    assert cleaned.endswith("extract-<id>)")
+    assert "failed on <tmp-path>: failed call" in cleaned
     case = get_case("wh-file-root")
     run = AdapterRun("docker", "1", "error", returncode=1, detail=raw)
     status, _, detail = classify(case, expected_for_case(case), run, Capabilities())

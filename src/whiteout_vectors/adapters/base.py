@@ -39,12 +39,16 @@ def tail(text: str, limit: int = 1200) -> str:
 
 _TMP_PATH_RE = re.compile(r"/(?:var/lib/containerd/tmpmounts|tmp|var/tmp)/[^\s\"':;,)]+")
 _CONTAINERD_MOUNT_RE = re.compile(r"containerd-mount\d+")
+_SNAPSHOT_ID_RE = re.compile(r"/snapshots/\d+/")
+_EXTRACT_ID_RE = re.compile(r"extract-\d+-[A-Za-z0-9]+")
 
 
 def sanitize_detail(text: str) -> str:
-    """Remove random temp paths from tool error messages so reports are deterministic."""
+    """Remove random temp paths/IDs from tool error messages so reports are deterministic."""
     cleaned = _TMP_PATH_RE.sub("<tmp-path>", text)
-    return _CONTAINERD_MOUNT_RE.sub("containerd-mount<tmp>", cleaned)
+    cleaned = _CONTAINERD_MOUNT_RE.sub("containerd-mount<tmp>", cleaned)
+    cleaned = _SNAPSHOT_ID_RE.sub("/snapshots/<id>/", cleaned)
+    return _EXTRACT_ID_RE.sub("extract-<id>", cleaned)
 
 
 def find_binary(name: str, tool_dir: Path | None = None) -> Path | None:

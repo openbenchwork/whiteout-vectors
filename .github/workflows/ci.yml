@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.11.32"
           enable-cache: true
@@ -41,7 +41,7 @@ jobs:
           uv run whiteout-vectors bundle .runtime/whiteout-vectors-bundle.tar.gz --case wh-file-root
           test -f .runtime/cli-smoke/wh-file-root/layout/index.json
           test -f .runtime/whiteout-vectors-bundle.tar.gz
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
           path: dist/
@@ -51,8 +51,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.11.32"
           enable-cache: true
@@ -62,7 +62,7 @@ jobs:
         run: uv sync --locked
       - name: Enable unprivileged user namespaces for rootless umoci
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-      - uses: actions/cache@v6
+      - uses: actions/cache@v6.1.0
         with:
           path: .runtime/tools
           key: tools-${{ runner.os }}-${{ hashFiles('experiments/fetch_tools.sh') }}
@@ -74,7 +74,7 @@ jobs:
         run: uv run pytest -m live
       - name: Full corpus live report (CI artifact)
         run: uv run python experiments/run_live.py --tool-dir .runtime/tools --out-dir reports-ci --no-minimize
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: live-reports-ci

@@ -1999,7 +1999,7 @@
           "status": "observation"
         },
         "docker": {
-          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d: not a directory",
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/<id>/fs/d: not a directory",
           "status": "observation"
         },
         "syft": {
@@ -4297,7 +4297,7 @@
         {
           "adapter": "docker",
           "comparison": null,
-          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d: not a directory",
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/<id>/fs/d: not a directory",
           "expected_tree": {
             "d": {
               "kind": "dir"

@@ -23,6 +23,20 @@ from .base import (
 )
 
 
+def is_transient_create_error(stderr: str) -> bool:
+    """Detect Docker containerd-snapshotter bookkeeping races (not whiteout results).
+
+    Observed rarely during a full matrix run: `docker create` failed with
+    `failed to prepare extraction snapshot "extract-...": NotFound: parent snapshot
+    sha256:... does not exist` on a case that succeeds on immediate retry.  Retrying
+    these storage-layer flakes keeps the vector evidence deterministic without
+    masking the actual whiteout layer-apply errors (which are never retried).
+    """
+    return "failed to prepare extraction snapshot" in stderr or (
+        "parent snapshot" in stderr and "does not exist" in stderr
+    )
+
+
 class DockerAdapter(Adapter):
     name = "docker"
     capabilities = Capabilities(kinds=True, content=True, symlinks=True)
@@ -82,7 +96,20 @@ class DockerAdapter(Adapter):
             )
 
         create_cmd = [str(binary), "create", "--name", container, tag]
-        rc, _out, err, timed_out = run_command(create_cmd, timeout=remaining())
+        rc = 1
+        err = ""
+        timed_out = False
+        for attempt in range(3):
+            rc, _out, err, timed_out = run_command(create_cmd, timeout=remaining())
+            if timed_out or rc == 0:
+                break
+            if attempt < 2 and is_transient_create_error(err):
+                # containerd snapshotter bookkeeping race: remove any partial
+                # container and retry the same create briefly.
+                run_command([str(binary), "rm", "-f", container], timeout=10)
+                time.sleep(0.3 * (attempt + 1))
+                continue
+            break
         if timed_out:
             cleanup()
             return AdapterRun(self.name, version, "timeout", detail=tail(err), command=create_cmd)

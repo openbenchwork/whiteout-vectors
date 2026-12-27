@@ -32,7 +32,7 @@ Initial public release.
   version-matrix evidence from `experiments/check_crane_versions.py`; narrative
   `reports/findings.md`.
 - **CLI** (`whiteout-vectors`): `list`, `show`, `generate`, `bundle`, `run`, `minimize`.
-- **Tests**: 58 offline unit tests (oracle, corpus validation, layout determinism,
+- **Tests**: 59 offline unit tests (oracle, corpus validation, layout determinism,
   comparison/classification, adapters with fake binaries, minimizer with fake adapters,
   reports/CLI) and 6 live tests (full 80×4 matrix invariants, tool-specific findings,
   live minimizer).

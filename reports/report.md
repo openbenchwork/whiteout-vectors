@@ -248,7 +248,7 @@ Total adapter runs: **320** (pass: 272, divergence_must: 22, divergence_should: 
 | `edge-opq-missing-dir` | umoci | missing=newd |
 | `edge-opq-missing-dir` | crane | missing=newd |
 | `edge-opq-missing-dir` | syft | missing=newd |
-| `edge-wh-implicit-parent-readd` | docker | tool error (exit 1): docker create failed: Error response from daemon: apply layer error for "": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d: not a directory |
+| `edge-wh-implicit-parent-readd` | docker | tool error (exit 1): docker create failed: Error response from daemon: apply layer error for "": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/<id>/fs/d: not a directory |
 | `edge-wh-implicit-parent-readd` | crane | missing=d,d/y |
 | `edge-wh-implicit-parent-readd` | syft | missing=d |
 | `edge-wh-in-dir-deleted-same-layer` | docker | tool error (exit 1): docker create failed: Error response from daemon: apply layer error for "": failed to extract layer sha256:7cf6b70e54690a44be527634ccff1a0bfb26425b42d8d85b48752b733a0bb205: failed to convert whiteout file ".wh.d": file exists |

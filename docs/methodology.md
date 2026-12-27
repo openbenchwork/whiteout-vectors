@@ -171,6 +171,15 @@ under `whiteout-vectors.local/<case>:t-<random>` and are removed with `docker rm
 | `syft` | 1.58.0 (static Linux amd64, SHA-256 `13015b73…`) | `syft scan oci-dir:<layout> --select-catalogers +file-metadata-cataloger -o syft-json -q` with `SYFT_FILE_METADATA_SELECTION=all`, `SYFT_CHECK_FOR_APP_UPDATE=false`, `SYFT_PARALLELISM=1` | kind, symlink (no content) | Syft reports the squashed file tree as JSON `files[]` with `metadata.type` and `linkDestination`. No file bytes/digests are compared because the file-metadata cataloger does not provide them reliably here. |
 | `docker`/`crane` conversion caveat | | | | Because docker and crane consume an uncompressed docker-archive conversion, the two zstd cases exercise zstd parsing in `umoci` and `syft` only; this is a known limitation of those adapter transports. |
 
+Docker create retry: in one of five full matrix runs on the authoring host, `docker create`
+failed on `multi-combined-same-layer` with a containerd snapshotter bookkeeping error
+(`failed to prepare extraction snapshot "extract-…": NotFound: parent snapshot … does not
+exist`) instead of the deterministic layer-apply error; the same case succeeds immediately
+on retry (15/15 isolated runs produce the layer-apply error). The docker adapter retries
+`docker create` up to three times only for that transient snapshot-bookkeeping signature
+(`is_transient_create_error`); whiteout/layer-apply errors are never retried. This is
+documented as an environment flake, not a whiteout finding.
+
 Adapters do not run automatically in the default (offline) test suite. Live tests are in
 [`tests/test_live_tools.py`](../tests/test_live_tools.py) and are marked `live`; CI's
 `live` job fetches the pinned binaries with `experiments/fetch_tools.sh` (which verifies the
@@ -247,7 +256,9 @@ one-unit delta debugging:
 
 No wall-clock timestamps, hostnames, durations, or random temp paths are written into the
 reports; tool error text is passed through `sanitize_detail` (replacing
-`/var/lib/containerd/tmpmounts/containerd-mount<N>` and `/tmp/...` paths with `<tmp-path>`).
+`/var/lib/containerd/tmpmounts/containerd-mount<N>`, `/tmp/...` and `/var/tmp/...` paths
+with `<tmp-path>`, overlayfs snapshot numbers `/snapshots/<N>/` with `/snapshots/<id>/`,
+and transient `extract-<digits>-<suffix>` IDs with `extract-<id>`).
 Ordering is fixed (corpus order, adapter order `umoci, docker, crane, syft`).
 Tool version strings and error details from tools are included verbatim. Regenerating with
 the same tool binaries and environment reproduces byte-identical report files (offline

@@ -1,0 +1,35 @@
+{
+  "adapter": "syft",
+  "adapter_runs": 3,
+  "comparison": null,
+  "detail": "returned a tree instead of an error; observed paths: .wh.",
+  "expected_tree": {},
+  "label": "SHOULD",
+  "layers": [
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "content": "",
+          "kind": "file",
+          "path": ".wh."
+        }
+      ]
+    }
+  ],
+  "minimized_entry_count": 1,
+  "minimized_layer_count": 1,
+  "observed_tree": {
+    ".wh.": {
+      "kind": "file",
+      "linkname": null,
+      "sha256": null
+    }
+  },
+  "original_case_id": "should-empty-wh-with-other-entries",
+  "original_entry_count": 5,
+  "original_layer_count": 2,
+  "status_after_minimization": "divergence_should",
+  "tool_version": "syft 1.58.0",
+  "truncated": false
+}

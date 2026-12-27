@@ -1,0 +1,39 @@
+{
+  "adapter": "crane",
+  "adapter_runs": 2,
+  "comparison": null,
+  "detail": "returned a tree instead of an error; observed paths: d",
+  "expected_tree": {},
+  "label": "SHOULD",
+  "layers": [
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "kind": "dir",
+          "path": "d"
+        },
+        {
+          "content": "",
+          "kind": "file",
+          "path": "d/.wh."
+        }
+      ]
+    }
+  ],
+  "minimized_entry_count": 2,
+  "minimized_layer_count": 1,
+  "observed_tree": {
+    "d": {
+      "kind": "dir",
+      "linkname": null,
+      "sha256": null
+    }
+  },
+  "original_case_id": "should-empty-wh-in-opq-dir",
+  "original_entry_count": 5,
+  "original_layer_count": 2,
+  "status_after_minimization": "divergence_should",
+  "tool_version": "crane 0.22.1",
+  "truncated": false
+}

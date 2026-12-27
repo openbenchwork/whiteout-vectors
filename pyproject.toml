@@ -1,0 +1,46 @@
+[project]
+name = "whiteout-vectors"
+version = "0.1.0"
+description = "Deterministic OCI layer-unpacking test vectors for whiteout semantics"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "zstandard>=0.23,<0.26",
+]
+
+[project.urls]
+Homepage = "https://github.com/openbenchwork/whiteout-vectors"
+Repository = "https://github.com/openbenchwork/whiteout-vectors"
+Issues = "https://github.com/openbenchwork/whiteout-vectors/issues"
+
+[project.scripts]
+whiteout-vectors = "whiteout_vectors.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.8,<0.15",
+]
+
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/whiteout_vectors"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: runs real external OCI tools installed locally or in CI",
+]
+addopts = "-m 'not live' -ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

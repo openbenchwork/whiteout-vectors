@@ -1,0 +1,172 @@
+{
+  "cases": [
+    "wh-file-readd-modified",
+    "wh-dir-to-file",
+    "same-wh-then-symlink",
+    "same-file-then-wh",
+    "same-opq-after-child",
+    "same-opq-and-explicit-wh",
+    "opq-root",
+    "should-empty-wh-root"
+  ],
+  "generated_by": "experiments/check_crane_versions.py",
+  "schema": "whiteout-vectors-crane-version-matrix/1",
+  "versions": [
+    {
+      "binary_sha256": "37bb5678107d75ef368793655ac8a6885d984733a1d5696150207ed3befd3ed3",
+      "results": {
+        "opq-root": {
+          "detail": "unexpected=a,a/x,b,b/y,top",
+          "status": "divergence_must"
+        },
+        "same-file-then-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-after-child": {
+          "detail": "unexpected=d/old",
+          "status": "divergence_must"
+        },
+        "same-opq-and-explicit-wh": {
+          "detail": "unexpected=d/x",
+          "status": "divergence_must"
+        },
+        "same-wh-then-symlink": {
+          "detail": "missing=p",
+          "status": "divergence_must"
+        },
+        "should-empty-wh-root": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "wh-dir-to-file": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "wh-file-readd-modified": {
+          "detail": "missing=f",
+          "status": "divergence_must"
+        }
+      },
+      "tool_version": "crane 0.20.6",
+      "version": "0.20.6"
+    },
+    {
+      "binary_sha256": "b0bb9155edd97f42f1f9438860b71e8d68177c5ca11536fe755e6b11aefa5f4d",
+      "results": {
+        "opq-root": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-file-then-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-after-child": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-and-explicit-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-wh-then-symlink": {
+          "detail": "missing=p",
+          "status": "divergence_must"
+        },
+        "should-empty-wh-root": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "wh-dir-to-file": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "wh-file-readd-modified": {
+          "detail": "missing=f",
+          "status": "divergence_must"
+        }
+      },
+      "tool_version": "crane 0.21.9",
+      "version": "0.21.9"
+    },
+    {
+      "binary_sha256": "771ced475a87b8b2314b9f9de267264789b3297f34a6d5d8ab601e8482db4d94",
+      "results": {
+        "opq-root": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-file-then-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-after-child": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-and-explicit-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-wh-then-symlink": {
+          "detail": "missing=p",
+          "status": "divergence_must"
+        },
+        "should-empty-wh-root": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "wh-dir-to-file": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "wh-file-readd-modified": {
+          "detail": "missing=f",
+          "status": "divergence_must"
+        }
+      },
+      "tool_version": "crane 0.22.0",
+      "version": "0.22.0"
+    },
+    {
+      "binary_sha256": "8e75c326adb43b053cfd78b9b987663f8f4fe4557f4d3915905643f25c730992",
+      "results": {
+        "opq-root": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-file-then-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-after-child": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-opq-and-explicit-wh": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "same-wh-then-symlink": {
+          "detail": "missing=p",
+          "status": "divergence_must"
+        },
+        "should-empty-wh-root": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "wh-dir-to-file": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "wh-file-readd-modified": {
+          "detail": "missing=f",
+          "status": "divergence_must"
+        }
+      },
+      "tool_version": "crane 0.22.1",
+      "version": "0.22.1"
+    }
+  ]
+}

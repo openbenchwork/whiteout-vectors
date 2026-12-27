@@ -1,0 +1,80 @@
+{
+  "adapter": "crane",
+  "adapter_runs": 15,
+  "comparison": {
+    "content_mismatch": [],
+    "kind_mismatch": [],
+    "link_mismatch": [],
+    "match": false,
+    "missing": [
+      "a/b",
+      "a/b/final"
+    ],
+    "path_only": false,
+    "unexpected": []
+  },
+  "detail": "missing=a/b,a/b/final",
+  "expected_tree": {
+    "a": {
+      "content": null,
+      "kind": "dir",
+      "linkname": null
+    },
+    "a/b": {
+      "content": null,
+      "kind": "dir",
+      "linkname": null
+    },
+    "a/b/final": {
+      "content": "x",
+      "kind": "file",
+      "linkname": null
+    }
+  },
+  "label": "MUST",
+  "layers": [
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "kind": "dir",
+          "path": "a"
+        },
+        {
+          "kind": "dir",
+          "path": "a/b"
+        }
+      ]
+    },
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "content": "",
+          "kind": "file",
+          "path": "a/.wh.b"
+        },
+        {
+          "content": "x",
+          "kind": "file",
+          "path": "a/b/final"
+        }
+      ]
+    }
+  ],
+  "minimized_entry_count": 4,
+  "minimized_layer_count": 2,
+  "observed_tree": {
+    "a": {
+      "kind": "dir",
+      "linkname": null,
+      "sha256": null
+    }
+  },
+  "original_case_id": "multi-nested-parent-deleted",
+  "original_entry_count": 11,
+  "original_layer_count": 3,
+  "status_after_minimization": "divergence_must",
+  "tool_version": "crane 0.22.1",
+  "truncated": false
+}

@@ -1,0 +1,50 @@
+{
+  "adapter": "crane",
+  "adapter_runs": 6,
+  "comparison": {
+    "content_mismatch": [],
+    "kind_mismatch": [],
+    "link_mismatch": [],
+    "match": false,
+    "missing": [
+      "d"
+    ],
+    "path_only": false,
+    "unexpected": []
+  },
+  "detail": "missing=d",
+  "expected_tree": {
+    "d": {
+      "content": "x",
+      "kind": "file",
+      "linkname": null
+    }
+  },
+  "label": "MUST",
+  "layers": [
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "content": "",
+          "kind": "file",
+          "path": ".wh.d"
+        },
+        {
+          "content": "x",
+          "kind": "file",
+          "path": "d"
+        }
+      ]
+    }
+  ],
+  "minimized_entry_count": 2,
+  "minimized_layer_count": 1,
+  "observed_tree": {},
+  "original_case_id": "wh-dir-to-file",
+  "original_entry_count": 5,
+  "original_layer_count": 2,
+  "status_after_minimization": "divergence_must",
+  "tool_version": "crane 0.22.1",
+  "truncated": false
+}

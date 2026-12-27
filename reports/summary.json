@@ -1,0 +1,4812 @@
+{
+  "adapters": [
+    {
+      "capabilities": {
+        "content": true,
+        "kinds": true,
+        "symlinks": true
+      },
+      "cases_run": 80,
+      "counts": {
+        "divergence_must": 0,
+        "divergence_should": 5,
+        "observation": 2,
+        "pass": 73,
+        "unavailable": 0
+      },
+      "name": "umoci",
+      "tool_version": "umoci version 0.6.0",
+      "transport_note": "OCI image layout directory; umoci unpack --rootless (root: without --rootless)"
+    },
+    {
+      "capabilities": {
+        "content": true,
+        "kinds": true,
+        "symlinks": true
+      },
+      "cases_run": 80,
+      "counts": {
+        "divergence_must": 11,
+        "divergence_should": 0,
+        "observation": 4,
+        "pass": 65,
+        "unavailable": 0
+      },
+      "name": "docker",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "transport_note": "docker-archive conversion (uncompressed layer tars) -> docker load/create/export"
+    },
+    {
+      "capabilities": {
+        "content": true,
+        "kinds": true,
+        "symlinks": true
+      },
+      "cases_run": 80,
+      "counts": {
+        "divergence_must": 11,
+        "divergence_should": 5,
+        "observation": 2,
+        "pass": 62,
+        "unavailable": 0
+      },
+      "name": "crane",
+      "tool_version": "crane 0.22.1",
+      "transport_note": "docker-archive conversion on stdin -> crane export - <out.tar>"
+    },
+    {
+      "capabilities": {
+        "content": false,
+        "kinds": true,
+        "symlinks": true
+      },
+      "cases_run": 80,
+      "counts": {
+        "divergence_must": 0,
+        "divergence_should": 5,
+        "observation": 3,
+        "pass": 72,
+        "unavailable": 0
+      },
+      "name": "syft",
+      "tool_version": "syft 1.58.0",
+      "transport_note": "oci-dir:<layout>; --select-catalogers +file-metadata-cataloger; path+kind+symlink compare (no content)"
+    }
+  ],
+  "cases": [
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-file-root",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-file-subdir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-spec-example",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-dir-tree",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-empty-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-dir-to-file",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-file-to-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=foo,foo/x",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-file-readd-modified",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=f",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-dir-recreated-tree",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=d,d/new,d/new/y",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "unexpected=d/old,d/old/x",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "ENTRY_TYPES",
+        "WH_FILENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-symlink",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "ENTRY_TYPES",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-symlink-to-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-hidden-dotfile",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-multi-dot-names",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-spaces-unicode",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-hidden-in-subdir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_HIDDEN",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-only-marker-layer",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-multiple-same-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-subdir-scope-only",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME",
+        "WH_NOT_CREATE"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-nonmarker-names",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-dot-slash-spec-style",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_FILENAME",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-keep-parent-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "wh-unlisted-descendants",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-file-then-wh",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:366540bb2040b168d27ef8d721bc2a04eb878997238e1674370359dc3820515e: failed to convert whiteout file \".wh.f\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-dir-then-wh",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:95b92e28016afdda61269b959f535d6dcafb075bcf1881dacde1ab30227930dd: failed to convert whiteout file \".wh.d\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-wh-then-symlink",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=p",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_FILENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-file-other-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-file-then-wh-nonexistent",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b5c48c26bbe899906ca31992210b9c7d69306f2b5c3d98d077a1fff6ec4c277b: failed to convert whiteout file \".wh.newfile\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-then-child",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-after-child",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-spec-example-before",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-spec-example-after",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-file-at-level",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "OPQ_ORDER",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-and-explicit-wh",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:681812287276f830dbe708e9bb23572c535325bcb68998f5510dd2e8d373171b: failed to convert whiteout file \"d/.wh.y\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-explicit-wh-then-opq-after",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=d/y",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-file-replaces-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=d",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-no-lower",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-opq-keeps-subdir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "id": "same-mixed-two-files",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=a",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:9b18307790bc747216bc7e7e04f774ad4c5d2f6b5fc18808d3a86f61344392ee: failed to convert whiteout file \".wh.b\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ALL",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-basic",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_EQUIV",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-explicit-equivalent",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-recreate-children",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-subdir-scope",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-root",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "unexpected=a,a/x,b,b/y,top",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-root-recreate",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "unexpected=a/x,b,b/y",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-empty-dir-kept",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_HIDDEN",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-marker-hidden-only",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ALL",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-deep-descendants",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-lower-subdir-recreated",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-dots-dir",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ALL",
+        "ENTRY_TYPES"
+      ],
+      "expected_outcome": "tree",
+      "id": "opq-symlink-child",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_LOWER_ONLY",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-delete-readd-delete",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-opq-readd-deep",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_LOWER_ONLY",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-explicit-then-opq",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-opq-then-child-whiteout",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-type-flip",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=p,p/y",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-nested-parent-deleted",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=a/b,a/b/final",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "unexpected=a/b/new",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_LOWER_ONLY",
+        "WH_HIDDEN"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-sibling-whiteouts",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_LOWER_ONLY",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-combined-same-layer",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:bbefcfbc9d8adb218e2d0486e33d5bb1ad92b3af1e6b88d5d81012c3c4a503ca: failed to convert whiteout file \".wh.f\": file exists",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-root-opq-mid",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "unexpected=a/x,b/y",
+          "status": "divergence_must"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_BASENAME",
+        "OPQ_DEF",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-five-layers",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-symlink-dir-replaced",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "missing=link,link/g",
+          "status": "divergence_must"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_ORDER",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "id": "multi-opq-content-change",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "id": "fmt-dot-slash-opq",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "LAYER_MEDIA",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "fmt-uncompressed-layer",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "LAYER_MEDIA",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "fmt-mixed-plain-gzip-opq",
+      "label": "MUST",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "LAYER_MEDIA",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "id": "fmt-zstd-layer",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "LAYER_MEDIA",
+        "OPQ_DEF"
+      ],
+      "expected_outcome": "tree",
+      "id": "fmt-zstd-opq",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-wh-nonexistent",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-wh-implicit-newdir",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "unexpected=newd",
+          "status": "observation"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-opq-implicit-dir-entry",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-opq-missing-dir",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "missing=newd",
+          "status": "observation"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "missing=newd",
+          "status": "observation"
+        },
+        "umoci": {
+          "detail": "missing=newd",
+          "status": "observation"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-wh-implicit-parent-readd",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "missing=d,d/y",
+          "status": "observation"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d: not a directory",
+          "status": "observation"
+        },
+        "syft": {
+          "detail": "missing=d",
+          "status": "observation"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-opq-redundant-explicit",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-wh-in-dir-deleted-same-layer",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:7cf6b70e54690a44be527634ccff1a0bfb26425b42d8d85b48752b733a0bb205: failed to convert whiteout file \".wh.d\": file exists",
+          "status": "observation"
+        },
+        "syft": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "umoci": {
+          "detail": "match",
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "id": "edge-symlink-parent-whiteout",
+      "label": "unspecified",
+      "results": {
+        "crane": {
+          "detail": "match",
+          "status": "pass"
+        },
+        "docker": {
+          "detail": "kind=link(symlink->dir)",
+          "status": "observation"
+        },
+        "syft": {
+          "detail": "missing=link",
+          "status": "observation"
+        },
+        "umoci": {
+          "detail": "missing=real/x",
+          "status": "observation"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "id": "should-empty-wh-root",
+      "label": "SHOULD",
+      "results": {
+        "crane": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "docker": {
+          "detail": "returned error as recommended (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:913d26aa90229fc546ec22cedeb3953f792f0202089e19824a774f872e79a165: invalid whiteout name: .wh.: invalid archive",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "returned a tree instead of an error; observed paths: .wh., keep",
+          "status": "divergence_should"
+        },
+        "umoci": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "id": "should-empty-wh-subdir",
+      "label": "SHOULD",
+      "results": {
+        "crane": {
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "status": "divergence_should"
+        },
+        "docker": {
+          "detail": "returned error as recommended (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b24a5ed3198de3b155594ff821c7e16dff7212d57dfcc084c8d478504eeaea31: invalid whiteout name: .wh.: invalid archive",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "returned a tree instead of an error; observed paths: d, d/.wh., d/keep",
+          "status": "divergence_should"
+        },
+        "umoci": {
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "status": "divergence_should"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "id": "should-empty-wh-dot-slash",
+      "label": "SHOULD",
+      "results": {
+        "crane": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "docker": {
+          "detail": "returned error as recommended (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:34f7965485ac5d9a59d1e118a2789d6dd1f4393b8b26b253a11d47979c49d4dc: invalid whiteout name: .wh.: invalid archive",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "returned a tree instead of an error; observed paths: .wh., keep",
+          "status": "divergence_should"
+        },
+        "umoci": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "id": "should-empty-wh-with-other-entries",
+      "label": "SHOULD",
+      "results": {
+        "crane": {
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "status": "divergence_should"
+        },
+        "docker": {
+          "detail": "returned error as recommended (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:85f0fc9c6c8dc650d3f10d99154f99c09852b6f261606afb3e642f45d0a074ef: invalid whiteout name: .wh.: invalid archive",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "returned a tree instead of an error; observed paths: .wh., b",
+          "status": "divergence_should"
+        },
+        "umoci": {
+          "detail": "returned a tree instead of an error; observed paths: b",
+          "status": "divergence_should"
+        }
+      }
+    },
+    {
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "id": "should-empty-wh-in-opq-dir",
+      "label": "SHOULD",
+      "results": {
+        "crane": {
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "status": "divergence_should"
+        },
+        "docker": {
+          "detail": "returned error as recommended (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:6bc9261cb7cb3d34fb3e1a50c8e002488969890fe6e4fabbdf4ccfd72465179e: invalid whiteout name: .wh.: invalid archive",
+          "status": "pass"
+        },
+        "syft": {
+          "detail": "returned a tree instead of an error; observed paths: d, d/.wh.",
+          "status": "divergence_should"
+        },
+        "umoci": {
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "status": "divergence_should"
+        }
+      }
+    }
+  ],
+  "corpus": {
+    "by_label": {
+      "MUST": 65,
+      "SHOULD": 5,
+      "unspecified": 10
+    },
+    "by_tag": {
+      "basic": 4,
+      "content": 3,
+      "directory": 7,
+      "edge": 8,
+      "explicit": 22,
+      "format": 7,
+      "implicit-dir": 4,
+      "integration": 1,
+      "invalid": 5,
+      "multi-layer": 11,
+      "naming": 6,
+      "opaque": 35,
+      "ordering": 11,
+      "replace": 7,
+      "root": 3,
+      "same-layer": 20,
+      "scope": 3,
+      "security": 1,
+      "should": 5,
+      "spec-example": 5,
+      "symlink": 6,
+      "zstd": 2
+    },
+    "total": 80
+  },
+  "generated_by": "experiments/run_live.py",
+  "label_definitions": {
+    "MUST": "Expected tree follows from an explicit MUST/MUST NOT clause or a definitional statement / worked example in the pinned layer.md. A divergence is a hard finding.",
+    "SHOULD": "Expected outcome is a SHOULD recommendation in layer.md. Divergence is a soft finding (non-compliance is permitted but should be reported).",
+    "unspecified": "layer.md is silent or ambiguous for this interaction. The oracle picks one reasonable tree; divergence is an observation about interoperability, not a bug."
+  },
+  "matrix": {
+    "by_status": {
+      "divergence_must": 22,
+      "divergence_should": 15,
+      "observation": 11,
+      "pass": 272
+    },
+    "total_runs": 320
+  },
+  "minimized": [
+    {
+      "adapter": "crane",
+      "adapter_runs": 6,
+      "detail": "missing=d",
+      "file": "minimized/wh-dir-to-file--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "wh-dir-to-file",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 5,
+      "detail": "missing=foo",
+      "file": "minimized/wh-file-to-dir--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "wh-file-to-dir",
+      "original_entry_count": 4,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 6,
+      "detail": "missing=f",
+      "file": "minimized/wh-file-readd-modified--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "wh-file-readd-modified",
+      "original_entry_count": 3,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 17,
+      "detail": "unexpected=d/old",
+      "file": "minimized/wh-dir-recreated-tree--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 4,
+      "minimized_layer_count": 2,
+      "original_case_id": "wh-dir-recreated-tree",
+      "original_entry_count": 7,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 7,
+      "detail": "missing=d",
+      "file": "minimized/wh-dir-recreated-tree--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "wh-dir-recreated-tree",
+      "original_entry_count": 7,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 12,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:6511978cdb086d9cded2ba1397e0b0909f5fdf7697b8eb56b9d908babeb9e72c: failed to convert whiteout file \".wh.f\": file exists",
+      "file": "minimized/same-file-then-wh--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "same-file-then-wh",
+      "original_entry_count": 3,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 5,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:919c90fd838ebf3dd95bdd3c8140a4d720ab13e0c1e3549abe0580d5fb0295a1: mount callback failed on <tmp-path>: failed call to UtimesNanoAt for <tmp-path>: no such file or directory",
+      "file": "minimized/same-dir-then-wh--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "same-dir-then-wh",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 5,
+      "detail": "missing=p",
+      "file": "minimized/same-wh-then-symlink--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "same-wh-then-symlink",
+      "original_entry_count": 4,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 12,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:7443b6a271a8d5cfb1e5c5a9d5920ab86702f791b9f012011bc474114d741678: failed to convert whiteout file \".wh.newfile\": file exists",
+      "file": "minimized/same-file-then-wh-nonexistent--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "same-file-then-wh-nonexistent",
+      "original_entry_count": 3,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 10,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:6278113b3e99096c285fd25cb674606e6450dedb72f18fe1a29a74d2650d8e6b: failed to convert whiteout file \"d/.wh.y\": file exists",
+      "file": "minimized/same-opq-and-explicit-wh--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 3,
+      "minimized_layer_count": 2,
+      "original_case_id": "same-opq-and-explicit-wh",
+      "original_entry_count": 6,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 6,
+      "detail": "missing=d/y",
+      "file": "minimized/same-explicit-wh-then-opq-after--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 3,
+      "minimized_layer_count": 1,
+      "original_case_id": "same-explicit-wh-then-opq-after",
+      "original_entry_count": 6,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 7,
+      "detail": "missing=d",
+      "file": "minimized/same-file-replaces-dir--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "same-file-replaces-dir",
+      "original_entry_count": 7,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 15,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b34a90dee079c5cf96109e806b52cbab5969b23a8044d14a7ddf37591f0fcabe: failed to convert whiteout file \".wh.b\": file exists",
+      "file": "minimized/same-mixed-two-files--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "same-mixed-two-files",
+      "original_entry_count": 6,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 8,
+      "detail": "missing=a",
+      "file": "minimized/same-mixed-two-files--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "same-mixed-two-files",
+      "original_entry_count": 6,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 16,
+      "detail": "unexpected=b",
+      "file": "minimized/opq-root--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "opq-root",
+      "original_entry_count": 7,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 16,
+      "detail": "unexpected=b",
+      "file": "minimized/opq-root-recreate--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "opq-root-recreate",
+      "original_entry_count": 7,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 7,
+      "detail": "missing=p",
+      "file": "minimized/multi-type-flip--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "multi-type-flip",
+      "original_entry_count": 9,
+      "original_layer_count": 4,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 11,
+      "detail": "unexpected=a/b/c",
+      "file": "minimized/multi-nested-parent-deleted--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 5,
+      "minimized_layer_count": 2,
+      "original_case_id": "multi-nested-parent-deleted",
+      "original_entry_count": 11,
+      "original_layer_count": 3,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 15,
+      "detail": "missing=a/b,a/b/final",
+      "file": "minimized/multi-nested-parent-deleted--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 4,
+      "minimized_layer_count": 2,
+      "original_case_id": "multi-nested-parent-deleted",
+      "original_entry_count": 11,
+      "original_layer_count": 3,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 14,
+      "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:6511978cdb086d9cded2ba1397e0b0909f5fdf7697b8eb56b9d908babeb9e72c: failed to convert whiteout file \".wh.f\": file exists",
+      "file": "minimized/multi-combined-same-layer--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "multi-combined-same-layer",
+      "original_entry_count": 6,
+      "original_layer_count": 4,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "docker",
+      "adapter_runs": 17,
+      "detail": "unexpected=b",
+      "file": "minimized/multi-root-opq-mid--docker.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 2,
+      "original_case_id": "multi-root-opq-mid",
+      "original_entry_count": 9,
+      "original_layer_count": 3,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 5,
+      "detail": "missing=link",
+      "file": "minimized/multi-symlink-dir-replaced--crane.json",
+      "label": "MUST",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "multi-symlink-dir-replaced",
+      "original_entry_count": 6,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_must",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "umoci",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-root--umoci.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-root",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "umoci version 0.6.0",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-root--crane.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-root",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "syft",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: .wh.",
+      "file": "minimized/should-empty-wh-root--syft.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-root",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "syft 1.58.0",
+      "truncated": false
+    },
+    {
+      "adapter": "umoci",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: d",
+      "file": "minimized/should-empty-wh-subdir--umoci.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-subdir",
+      "original_entry_count": 4,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "umoci version 0.6.0",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: d",
+      "file": "minimized/should-empty-wh-subdir--crane.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-subdir",
+      "original_entry_count": 4,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "syft",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: d, d/.wh.",
+      "file": "minimized/should-empty-wh-subdir--syft.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-subdir",
+      "original_entry_count": 4,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "syft 1.58.0",
+      "truncated": false
+    },
+    {
+      "adapter": "umoci",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-dot-slash--umoci.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-dot-slash",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "umoci version 0.6.0",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-dot-slash--crane.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-dot-slash",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "syft",
+      "adapter_runs": 1,
+      "detail": "returned a tree instead of an error; observed paths: .wh.",
+      "file": "minimized/should-empty-wh-dot-slash--syft.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-dot-slash",
+      "original_entry_count": 2,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "syft 1.58.0",
+      "truncated": false
+    },
+    {
+      "adapter": "umoci",
+      "adapter_runs": 3,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-with-other-entries--umoci.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-with-other-entries",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "umoci version 0.6.0",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 3,
+      "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+      "file": "minimized/should-empty-wh-with-other-entries--crane.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-with-other-entries",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "syft",
+      "adapter_runs": 3,
+      "detail": "returned a tree instead of an error; observed paths: .wh.",
+      "file": "minimized/should-empty-wh-with-other-entries--syft.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 1,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-with-other-entries",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "syft 1.58.0",
+      "truncated": false
+    },
+    {
+      "adapter": "umoci",
+      "adapter_runs": 2,
+      "detail": "returned a tree instead of an error; observed paths: d",
+      "file": "minimized/should-empty-wh-in-opq-dir--umoci.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-in-opq-dir",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "umoci version 0.6.0",
+      "truncated": false
+    },
+    {
+      "adapter": "crane",
+      "adapter_runs": 2,
+      "detail": "returned a tree instead of an error; observed paths: d",
+      "file": "minimized/should-empty-wh-in-opq-dir--crane.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-in-opq-dir",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "crane 0.22.1",
+      "truncated": false
+    },
+    {
+      "adapter": "syft",
+      "adapter_runs": 2,
+      "detail": "returned a tree instead of an error; observed paths: d, d/.wh.",
+      "file": "minimized/should-empty-wh-in-opq-dir--syft.json",
+      "label": "SHOULD",
+      "minimized_entry_count": 2,
+      "minimized_layer_count": 1,
+      "original_case_id": "should-empty-wh-in-opq-dir",
+      "original_entry_count": 5,
+      "original_layer_count": 2,
+      "status_after_minimization": "divergence_should",
+      "tool_version": "syft 1.58.0",
+      "truncated": false
+    }
+  ],
+  "must_divergences": [
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d",
+          "expected_tree": {
+            "d": {
+              "content": "now-a-file",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "wh-dir-to-file",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L238-242 (Changeset over existing files)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "content": "now-a-file",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": ".wh.d deletes lower d/; the same layer then adds regular file d.",
+      "title": "whiteout directory then recreate the same name as a file"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "foo",
+              "foo/x"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=foo,foo/x",
+          "expected_tree": {
+            "foo": {
+              "kind": "dir"
+            },
+            "foo/x": {
+              "content": "child",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "wh-file-to-dir",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L238-242 (Changeset over existing files)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "foo": {
+          "kind": "dir"
+        },
+        "foo/x": {
+          "content": "child",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": ".wh.foo deletes lower foo; foo/ and foo/x from the same layer survive.",
+      "title": "whiteout a file then recreate the same name as a directory"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "f"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=f",
+          "expected_tree": {
+            "f": {
+              "content": "new",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "wh-file-readd-modified",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L251 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "f": {
+          "content": "new",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "Lower f is replaced by the same-layer f; content must be the new value.",
+      "title": "whiteout then re-add a file with new content"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "d/old",
+              "d/old/x"
+            ]
+          },
+          "detail": "unexpected=d/old,d/old/x",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/new": {
+              "kind": "dir"
+            },
+            "d/new/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "d": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "d/new": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "d/new/y": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+            },
+            "d/old": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "d/old/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        },
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d",
+              "d/new",
+              "d/new/y"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d,d/new,d/new/y",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/new": {
+              "kind": "dir"
+            },
+            "d/new/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "wh-dir-recreated-tree",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L238-242 (Changeset over existing files)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/new": {
+          "kind": "dir"
+        },
+        "d/new/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": ".wh.d drops d/old/x; the same layer rebuilds d/new/y.",
+      "title": "whiteout a directory then recreate it with a new subtree"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:366540bb2040b168d27ef8d721bc2a04eb878997238e1674370359dc3820515e: failed to convert whiteout file \".wh.f\": file exists",
+          "expected_tree": {
+            "f": {
+              "content": "new",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "same-file-then-wh",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L274 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "f": {
+          "content": "new",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "Same-layer files can only be hidden by subsequent layers. Tar order violates the SHOULD generation guidance, but the expected tree still keeps f (new content).",
+      "title": "file added before its whiteout in the same layer is not hidden"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:95b92e28016afdda61269b959f535d6dcafb075bcf1881dacde1ab30227930dd: failed to convert whiteout file \".wh.d\": file exists",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "same-dir-then-wh",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L274 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "d/y is in the same layer as .wh.d and must not be hidden.",
+      "title": "recreated directory before its whiteout in the same layer is kept"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "p"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=p",
+          "expected_tree": {
+            "p": {
+              "kind": "symlink",
+              "linkname": "t"
+            },
+            "t": {
+              "content": "target",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "t": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "same-wh-then-symlink",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L238-242 (Changeset over existing files)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "APPLY_EXISTING"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "p": {
+          "kind": "symlink",
+          "linkname": "t"
+        },
+        "t": {
+          "content": "target",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "Lower p is replaced by symlink p -> t in the same layer.",
+      "title": "whiteout then recreate the path as a symlink"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b5c48c26bbe899906ca31992210b9c7d69306f2b5c3d98d077a1fff6ec4c277b: failed to convert whiteout file \".wh.newfile\": file exists",
+          "expected_tree": {
+            "keep": {
+              "content": "k",
+              "kind": "file"
+            },
+            "newfile": {
+              "content": "fresh",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "same-file-then-wh-nonexistent",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L274 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "keep": {
+          "content": "k",
+          "kind": "file"
+        },
+        "newfile": {
+          "content": "fresh",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "No lower newfile exists; .wh.newfile must not delete the same-layer newfile.",
+      "title": "same-layer addition followed by whiteout for a path absent from lower layers"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:681812287276f830dbe708e9bb23572c535325bcb68998f5510dd2e8d373171b: failed to convert whiteout file \"d/.wh.y\": file exists",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "same-opq-and-explicit-wh",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L336-345 (Opaque Whiteout)",
+        "layer.md L251 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "OPQ_ORDER",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "Explicit .wh.y applies to lower layers only; same-layer d/y must remain.",
+      "title": "opaque and explicit whiteout for a same-layer file in one layer"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d/y"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d/y",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "d": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "same-explicit-wh-then-opq-after",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L336-345 (Opaque Whiteout)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "d/y is added in the same layer as both markers and is never hidden.",
+      "title": "explicit whiteout, same-layer file, then opaque whiteout"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d",
+          "expected_tree": {
+            "d": {
+              "content": "file-now",
+              "kind": "file"
+            },
+            "other": {
+              "content": "o",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "other": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "65c74c15a686187bb6bbf9958f494fc6b80068034a659a9ad44991b08c58f2d2"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "same-file-replaces-dir",
+      "clause_refs": [
+        "layer.md L238-242 (Changeset over existing files)",
+        "layer.md L252 (Whiteouts)"
+      ],
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "content": "file-now",
+          "kind": "file"
+        },
+        "other": {
+          "content": "o",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "d/ and descendants are removed; d becomes a regular file; other is added.",
+      "title": "whiteout of a directory then a file at the same path"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:9b18307790bc747216bc7e7e04f774ad4c5d2f6b5fc18808d3a86f61344392ee: failed to convert whiteout file \".wh.b\": file exists",
+          "expected_tree": {
+            "a": {
+              "content": "a-new",
+              "kind": "file"
+            },
+            "b": {
+              "content": "b-new",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        },
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "a"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=a",
+          "expected_tree": {
+            "a": {
+              "content": "a-new",
+              "kind": "file"
+            },
+            "b": {
+              "content": "b-new",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "b": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "864305eb061d928ab71eec38a78fd3821c085e2c90f6154c009812f1f0d67aa9"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "same-mixed-two-files",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L274 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "a": {
+          "content": "a-new",
+          "kind": "file"
+        },
+        "b": {
+          "content": "b-new",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "a: .wh.a then a-new; b: b-new then .wh.b. Both same-layer files survive.",
+      "title": "two files readded in one layer, each with its own whiteout ordering"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "a",
+              "a/x",
+              "b",
+              "b/y",
+              "top"
+            ]
+          },
+          "detail": "unexpected=a,a/x,b,b/y,top",
+          "expected_tree": {
+            "fresh": {
+              "content": "f",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "a": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            },
+            "b": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "b/y": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+            },
+            "fresh": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111"
+            },
+            "top": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "opq-root",
+      "clause_refs": [
+        "layer.md L278-279 (Opaque Whiteout)",
+        "layer.md L301-315 (Opaque Whiteout)"
+      ],
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "fresh": {
+          "content": "f",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "A root-level .wh..wh..opq hides every lower subtree; same-layer fresh is kept.",
+      "title": "opaque whiteout at the layer root hides all lower root children"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "a/x",
+              "b",
+              "b/y"
+            ]
+          },
+          "detail": "unexpected=a/x,b,b/y",
+          "expected_tree": {
+            "a": {
+              "kind": "dir"
+            },
+            "a/new": {
+              "content": "n",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "a": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/new": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "1b16b1df538ba12dc3f97edbb85caa7050d46c148134290feba80f8236c83db9"
+            },
+            "a/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            },
+            "b": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "b/y": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "opq-root-recreate",
+      "clause_refs": [
+        "layer.md L336-345 (Opaque Whiteout)",
+        "layer.md L301-315 (Opaque Whiteout)"
+      ],
+      "clauses": [
+        "OPQ_ORDER",
+        "OPQ_ALL"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "a": {
+          "kind": "dir"
+        },
+        "a/new": {
+          "content": "n",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "All lower entries are hidden; a/new from the same layer remains.",
+      "title": "root opaque whiteout then recreate one subtree"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "p",
+              "p/y"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=p,p/y",
+          "expected_tree": {
+            "p": {
+              "kind": "dir"
+            },
+            "p/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "multi-type-flip",
+      "clause_refs": [
+        "layer.md L238-242 (Changeset over existing files)",
+        "layer.md L251 (Whiteouts)"
+      ],
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_LOWER_ONLY"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "p": {
+          "kind": "dir"
+        },
+        "p/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "Type changes remove the old path before recreating it; final p/ contains y.",
+      "title": "four layers flipping one path file -> dir -> file -> dir"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "a/b/new"
+            ]
+          },
+          "detail": "unexpected=a/b/new",
+          "expected_tree": {
+            "a": {
+              "kind": "dir"
+            },
+            "a/b": {
+              "kind": "dir"
+            },
+            "a/b/final": {
+              "content": "final",
+              "kind": "file"
+            },
+            "a/keep": {
+              "content": "k",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "a": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/b": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/b/final": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "2443630b4620165c8b173e7265e17526fe2787ae594364dd6d839ad58f2fc007"
+            },
+            "a/b/new": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "1b16b1df538ba12dc3f97edbb85caa7050d46c148134290feba80f8236c83db9"
+            },
+            "a/keep": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        },
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "a/b",
+              "a/b/final"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=a/b,a/b/final",
+          "expected_tree": {
+            "a": {
+              "kind": "dir"
+            },
+            "a/b": {
+              "kind": "dir"
+            },
+            "a/b/final": {
+              "content": "final",
+              "kind": "file"
+            },
+            "a/keep": {
+              "content": "k",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "a": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/keep": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "multi-nested-parent-deleted",
+      "clause_refs": [
+        "layer.md L278-279 (Opaque Whiteout)",
+        "layer.md L226 (Representing Changes)"
+      ],
+      "clauses": [
+        "OPQ_DEF",
+        "WH_BASENAME"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "a": {
+          "kind": "dir"
+        },
+        "a/b": {
+          "kind": "dir"
+        },
+        "a/b/final": {
+          "content": "final",
+          "kind": "file"
+        },
+        "a/keep": {
+          "content": "k",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "a/keep stays; a/b/new is replaced by a/b/final.",
+      "title": "three layers: opaque recreated subdir, then delete and recreate parent"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:bbefcfbc9d8adb218e2d0486e33d5bb1ad92b3af1e6b88d5d81012c3c4a503ca: failed to convert whiteout file \".wh.f\": file exists",
+          "expected_tree": {},
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "multi-combined-same-layer",
+      "clause_refs": [
+        "layer.md L252 (Whiteouts)",
+        "layer.md L251 (Whiteouts)",
+        "layer.md L274 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_SAME_LAYER",
+        "WH_LOWER_ONLY",
+        "WH_ORDER_SHOULD"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {},
+      "label": "MUST",
+      "rationale": "L1 keeps v1 (file before marker); L2 keeps v2 (marker before file); L3 deletes f.",
+      "title": "four layers mixing same-layer ordering and later whiteouts"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "a/x",
+              "b/y"
+            ]
+          },
+          "detail": "unexpected=a/x,b/y",
+          "expected_tree": {
+            "a": {
+              "kind": "dir"
+            },
+            "a/new": {
+              "content": "n",
+              "kind": "file"
+            },
+            "b": {
+              "kind": "dir"
+            },
+            "b/z": {
+              "content": "z",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "a": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "a/new": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "1b16b1df538ba12dc3f97edbb85caa7050d46c148134290feba80f8236c83db9"
+            },
+            "a/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            },
+            "b": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "b/y": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+            },
+            "b/z": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "multi-root-opq-mid",
+      "clause_refs": [
+        "layer.md L278-279 (Opaque Whiteout)",
+        "layer.md L336-345 (Opaque Whiteout)"
+      ],
+      "clauses": [
+        "OPQ_DEF",
+        "OPQ_ORDER"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "a": {
+          "kind": "dir"
+        },
+        "a/new": {
+          "content": "n",
+          "kind": "file"
+        },
+        "b": {
+          "kind": "dir"
+        },
+        "b/z": {
+          "content": "z",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "L1 clears everything and adds a/new; L2 adds b/z.",
+      "title": "root opaque whiteout in a middle layer, then add new subtree"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "link",
+              "link/g"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=link,link/g",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/f": {
+              "content": "f",
+              "kind": "file"
+            },
+            "link": {
+              "kind": "dir"
+            },
+            "link/g": {
+              "content": "g",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "d": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "d/f": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        }
+      ],
+      "case_id": "multi-symlink-dir-replaced",
+      "clause_refs": [
+        "layer.md L238-242 (Changeset over existing files)",
+        "layer.md L252 (Whiteouts)"
+      ],
+      "clauses": [
+        "APPLY_EXISTING",
+        "WH_SAME_LAYER"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/f": {
+          "content": "f",
+          "kind": "file"
+        },
+        "link": {
+          "kind": "dir"
+        },
+        "link/g": {
+          "content": "g",
+          "kind": "file"
+        }
+      },
+      "label": "MUST",
+      "rationale": "link becomes a directory containing g; lower d/f is untouched.",
+      "title": "replace a lower symlink with a real directory after whiteout"
+    }
+  ],
+  "observations": [
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": [
+              "newd"
+            ]
+          },
+          "detail": "unexpected=newd",
+          "expected_tree": {
+            "keep": {
+              "content": "k",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "keep": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a"
+            },
+            "newd": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "edge-wh-implicit-newdir",
+      "clause_refs": [
+        "layer.md (no clause)"
+      ],
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "keep": {
+          "content": "k",
+          "kind": "file"
+        }
+      },
+      "label": "unspecified",
+      "rationale": "No newd/ entry exists. Oracle treats an explicit whiteout as removal-only (no newd/). Tools that extract the parent directory will differ.",
+      "title": "whiteout of a missing target under an implicit new directory"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "newd"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=newd",
+          "expected_tree": {
+            "newd": {
+              "kind": "dir"
+            },
+            "z": {
+              "content": "z",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "z": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "newd"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=newd",
+          "expected_tree": {
+            "newd": {
+              "kind": "dir"
+            },
+            "z": {
+              "content": "z",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "z": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "newd"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=newd",
+          "expected_tree": {
+            "newd": {
+              "kind": "dir"
+            },
+            "z": {
+              "content": "z",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "z": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "edge-opq-missing-dir",
+      "clause_refs": [
+        "layer.md (no clause)"
+      ],
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "newd": {
+          "kind": "dir"
+        },
+        "z": {
+          "content": "z",
+          "kind": "file"
+        }
+      },
+      "label": "unspecified",
+      "rationale": "Spec does not say whether an opaque marker creates a missing directory. Oracle creates newd/ (least-surprise for a directory marker).",
+      "title": "opaque whiteout in a directory absent from lower layers and without a dir entry"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:b1ab5a0d26bd0f32582e888923a455473563ec59fc2d72b484f3acf1732b432e: mkparent /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7527/fs/d: not a directory",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        },
+        {
+          "adapter": "crane",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d",
+              "d/y"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d,d/y",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {},
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "d"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=d",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            },
+            "d/y": {
+              "content": "y",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "d/y": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "edge-wh-implicit-parent-readd",
+      "clause_refs": [
+        "layer.md (no clause)"
+      ],
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        },
+        "d/y": {
+          "content": "y",
+          "kind": "file"
+        }
+      },
+      "label": "unspecified",
+      "rationale": "L1 has .wh.d and d/y but no d/ header; oracle removes lower d/ then creates d/y.",
+      "title": "whiteout directory then re-add a child without an explicit dir entry"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "docker",
+          "comparison": null,
+          "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:7cf6b70e54690a44be527634ccff1a0bfb26425b42d8d85b48752b733a0bb205: failed to convert whiteout file \".wh.d\": file exists",
+          "expected_tree": {
+            "d": {
+              "kind": "dir"
+            }
+          },
+          "observed_tree": null,
+          "outcome": "error",
+          "returncode": 1,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        }
+      ],
+      "case_id": "edge-wh-in-dir-deleted-same-layer",
+      "clause_refs": [
+        "layer.md (no clause)"
+      ],
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "d": {
+          "kind": "dir"
+        }
+      },
+      "label": "unspecified",
+      "rationale": ".wh.d removes lower d/; d/.wh.a targets a child of that removed directory; d/ is re-added.",
+      "title": "whiteout inside a directory deleted by another whiteout in the same layer"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "real/x"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=real/x",
+          "expected_tree": {
+            "link": {
+              "kind": "symlink",
+              "linkname": "real"
+            },
+            "real": {
+              "kind": "dir"
+            },
+            "real/x": {
+              "content": "rx",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "link": {
+              "kind": "symlink",
+              "linkname": "real",
+              "sha256": null
+            },
+            "real": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "docker",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [
+              {
+                "expected": "symlink",
+                "observed": "dir",
+                "path": "link"
+              }
+            ],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "kind=link(symlink->dir)",
+          "expected_tree": {
+            "link": {
+              "kind": "symlink",
+              "linkname": "real"
+            },
+            "real": {
+              "kind": "dir"
+            },
+            "real/x": {
+              "content": "rx",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "link": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "real": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "real/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": "501bdc4f8cb2ded40f4a8bdd4c452602322c7bae5db48131dbe17124c5bf769c"
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]"
+        },
+        {
+          "adapter": "syft",
+          "comparison": {
+            "content_mismatch": [],
+            "kind_mismatch": [],
+            "link_mismatch": [],
+            "match": false,
+            "missing": [
+              "link"
+            ],
+            "path_only": false,
+            "unexpected": []
+          },
+          "detail": "missing=link",
+          "expected_tree": {
+            "link": {
+              "kind": "symlink",
+              "linkname": "real"
+            },
+            "real": {
+              "kind": "dir"
+            },
+            "real/x": {
+              "content": "rx",
+              "kind": "file"
+            }
+          },
+          "observed_tree": {
+            "real": {
+              "kind": "dir",
+              "linkname": null,
+              "sha256": null
+            },
+            "real/x": {
+              "kind": "file",
+              "linkname": null,
+              "sha256": null
+            }
+          },
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "edge-symlink-parent-whiteout",
+      "clause_refs": [
+        "layer.md (no clause)"
+      ],
+      "clauses": [
+        "UNSPECIFIED"
+      ],
+      "expected_outcome": "tree",
+      "expected_tree": {
+        "link": {
+          "kind": "symlink",
+          "linkname": "real"
+        },
+        "real": {
+          "kind": "dir"
+        },
+        "real/x": {
+          "content": "rx",
+          "kind": "file"
+        }
+      },
+      "label": "unspecified",
+      "rationale": "link is a symlink to real in lower layers; upper has link/.wh.x. Oracle treats paths lexically (no real/x deletion and link stays a symlink). Tools may follow the symlink, reject the entry, or replace link.",
+      "title": "whiteout path whose parent is a lower-layer symlink"
+    }
+  ],
+  "schema": "whiteout-vectors-summary/1",
+  "should_divergences": [
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: .wh., keep",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "should-empty-wh-root",
+      "clause_refs": [
+        "layer.md L248 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "expected_tree": null,
+      "label": "SHOULD",
+      "rationale": "layer.md L248: a .wh. file without a basename is invalid and implementations SHOULD error.",
+      "title": "empty-basename .wh. marker at root should return an error"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d, d/.wh., d/keep",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "should-empty-wh-subdir",
+      "clause_refs": [
+        "layer.md L248 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "expected_tree": null,
+      "label": "SHOULD",
+      "rationale": "The SHOULD-error rule applies to .wh. in any directory.",
+      "title": "empty-basename .wh. marker in a subdirectory should return an error"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: .wh., keep",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "should-empty-wh-dot-slash",
+      "clause_refs": [
+        "layer.md L248 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "expected_tree": null,
+      "label": "SHOULD",
+      "rationale": "./ does not change the basename .wh.; it is still invalid.",
+      "title": "./.wh. marker should return an error"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: b",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: (empty tree)",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: .wh., b",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "should-empty-wh-with-other-entries",
+      "clause_refs": [
+        "layer.md L248 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "expected_tree": null,
+      "label": "SHOULD",
+      "rationale": "Encountering .wh. should produce an error rather than silently ignoring the marker.",
+      "title": "invalid .wh. alongside valid entries and a whiteout should still error"
+    },
+    {
+      "adapters": [
+        {
+          "adapter": "umoci",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "umoci version 0.6.0"
+        },
+        {
+          "adapter": "crane",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "crane 0.22.1"
+        },
+        {
+          "adapter": "syft",
+          "comparison": null,
+          "detail": "returned a tree instead of an error; observed paths: d, d/.wh.",
+          "outcome": "tree",
+          "returncode": 0,
+          "tool_version": "syft 1.58.0"
+        }
+      ],
+      "case_id": "should-empty-wh-in-opq-dir",
+      "clause_refs": [
+        "layer.md L248 (Whiteouts)"
+      ],
+      "clauses": [
+        "WH_EMPTY"
+      ],
+      "expected_outcome": "error",
+      "expected_tree": null,
+      "label": "SHOULD",
+      "rationale": "The invalid marker should still be detected when combined with .wh..wh..opq.",
+      "title": "invalid .wh. inside a directory with an opaque whiteout"
+    }
+  ],
+  "spec": {
+    "commit": "4feed4a6674e59d301b9294f187ac46acb2de99f",
+    "commit_date": "2026-10-22",
+    "layer_md_sha256": "e4bcea539746c5a63d707d9b7d1dab55990a7d2dc33a2d181d87b7636aa8092f",
+    "repository": "opencontainers/image-spec",
+    "snapshot_date": "2026-12-27",
+    "url": "https://github.com/opencontainers/image-spec/blob/4feed4a6674e59d301b9294f187ac46acb2de99f/layer.md"
+  }
+}

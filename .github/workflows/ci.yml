@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: offline (unit, lint, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Setup Python
+        run: uv python install 3.12
+      - name: Sync locked dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Unit tests (offline)
+        run: uv run pytest
+      - name: Build package
+        run: uv build
+      - name: CLI smoke (offline)
+        run: |
+          uv run whiteout-vectors list | tail -n 2
+          uv run whiteout-vectors generate .runtime/cli-smoke --case wh-file-root --case opq-basic
+          uv run whiteout-vectors bundle .runtime/whiteout-vectors-bundle.tar.gz --case wh-file-root
+          test -f .runtime/cli-smoke/wh-file-root/layout/index.json
+          test -f .runtime/whiteout-vectors-bundle.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  live:
+    name: live (real OCI tools)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Setup Python
+        run: uv python install 3.12
+      - name: Sync locked dependencies
+        run: uv sync --locked
+      - name: Enable unprivileged user namespaces for rootless umoci
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - uses: actions/cache@v6
+        with:
+          path: .runtime/tools
+          key: tools-${{ runner.os }}-${{ hashFiles('experiments/fetch_tools.sh') }}
+      - name: Fetch pinned tools (umoci, crane, syft)
+        run: bash experiments/fetch_tools.sh .runtime/tools
+      - name: Docker engine info
+        run: docker info --format '{{.ServerVersion}} | {{.Driver}} | {{json .DriverStatus}}'
+      - name: Live tests (full matrix + minimizer)
+        run: uv run pytest -m live
+      - name: Full corpus live report (CI artifact)
+        run: uv run python experiments/run_live.py --tool-dir .runtime/tools --out-dir reports-ci --no-minimize
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-reports-ci
+          path: reports-ci/
+          if-no-files-found: error

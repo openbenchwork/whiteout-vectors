@@ -1,0 +1,44 @@
+{
+  "adapter": "docker",
+  "adapter_runs": 12,
+  "comparison": null,
+  "detail": "tool error (exit 1): docker create failed: Error response from daemon: apply layer error for \"\": failed to extract layer sha256:6511978cdb086d9cded2ba1397e0b0909f5fdf7697b8eb56b9d908babeb9e72c: failed to convert whiteout file \".wh.f\": file exists",
+  "expected_tree": {
+    "f": {
+      "content": "x",
+      "kind": "file",
+      "linkname": null
+    }
+  },
+  "label": "MUST",
+  "layers": [
+    {
+      "compression": "gzip",
+      "entries": []
+    },
+    {
+      "compression": "gzip",
+      "entries": [
+        {
+          "content": "x",
+          "kind": "file",
+          "path": "f"
+        },
+        {
+          "content": "",
+          "kind": "file",
+          "path": ".wh.f"
+        }
+      ]
+    }
+  ],
+  "minimized_entry_count": 2,
+  "minimized_layer_count": 2,
+  "observed_tree": null,
+  "original_case_id": "same-file-then-wh",
+  "original_entry_count": 3,
+  "original_layer_count": 2,
+  "status_after_minimization": "divergence_must",
+  "tool_version": "docker 29.1.3 [overlayfs (containerd snapshotter)]",
+  "truncated": false
+}
